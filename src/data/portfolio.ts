@@ -37,6 +37,16 @@ export interface Project {
   tech: string[];
   github?: string;
   reflection?: string;     // "Looking back": a tradeoff or what I'd do differently. Shown only when filled in.
+  media?: ProjectMedia[];  // images on the project page: 'top' sits under the header, 'end' after the write-up
+}
+
+export interface ProjectMedia {
+  src: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
+  placement: 'top' | 'end';
 }
 
 export interface EducationItem {
@@ -263,6 +273,24 @@ export const projects: Project[] = [
     outcomes: ['3rd Place, Fetch.ai Track, LA Hacks 2026', '227 tests, 20 endpoints', 'Built in 36 hours'],
     tech: ['Python', 'FastAPI', 'MongoDB Atlas', 'Shapely', 'Fetch.ai uAgents', 'LangGraph', 'Render'],
     github: 'https://github.com/snehalgore1/DoorStep',
+    media: [
+      {
+        src: `${import.meta.env.BASE_URL}work/doorstep/architecture.webp`,
+        alt: 'DoorStep architecture. Residents, volunteers and coordinators talk only to ASI:One. The Doorstep agent hands work to seven specialist Fetch.ai agents (Calamity Checker, Volunteer Network, Matching, News, Route, Post-Calamity, Escalation Simulator), which call the FastAPI backend over HTTPS with a per-agent token. The backend holds the deterministic rules (alert zones, check-ins, outreach, matching, assignments, deadlines, closures, route check, linking, map images, recovery, dashboard) and stores data in two MongoDB Atlas databases.',
+        caption: 'People only ever talk to ASI:One. The agents (my teammate\'s half, orange) hand every decision about zones, eligibility, consent and status to the backend I built (green), where tested rules decide and the AI never does.',
+        width: 1280,
+        height: 847,
+        placement: 'top',
+      },
+      {
+        src: `${import.meta.env.BASE_URL}work/doorstep/la-hacks-2026.webp`,
+        alt: 'Group photo of Fetch.ai track participants in matching ASI:One t-shirts at the AI Hackathon 2026 banner, James West Alumni Center, UCLA.',
+        caption: 'The Fetch.ai track at LA Hacks 2026, UCLA, October 17–18.',
+        width: 800,
+        height: 600,
+        placement: 'end',
+      },
+    ],
   },
   {
     id: 'distributed-object-store',

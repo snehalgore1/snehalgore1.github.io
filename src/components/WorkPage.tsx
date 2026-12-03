@@ -1,9 +1,23 @@
-import { allWork, selectedWorkIds, workById } from '../data/portfolio';
+import { allWork, selectedWorkIds, workById, type ProjectMedia } from '../data/portfolio';
 import { highlight } from '../lib/highlight';
 import { workHref } from './SelectedWork';
 import { workCharts } from './WorkCharts';
 
 const label = 'font-mono text-[11px] uppercase tracking-[0.18em] text-gold';
+
+function Media({ m }: { m: ProjectMedia }) {
+  return (
+    <figure className="rounded-3xl border border-butter/60 bg-cream/40 p-3 sm:p-4">
+      {/* Opens full size in a new tab, so a detailed diagram stays readable on a phone. */}
+      <a href={m.src} target="_blank" rel="noreferrer" className="block overflow-hidden rounded-2xl bg-ivory" aria-label={`Open full size: ${m.caption}`}>
+        <img src={m.src} alt={m.alt} width={m.width} height={m.height} loading="lazy" className="h-auto w-full" />
+      </a>
+      <figcaption className="px-2 pb-1 pt-3 text-sm leading-relaxed text-cocoa">
+        {m.caption} <span className="whitespace-nowrap text-cocoa/60">(open full size ↗)</span>
+      </figcaption>
+    </figure>
+  );
+}
 
 // One page per piece of work, at #/work/<id>. The full story lives here so the homepage stays short.
 export function WorkPage({ id }: { id: string }) {
@@ -49,6 +63,11 @@ export function WorkPage({ id }: { id: string }) {
             <Chart />
           </section>
         )}
+        {p.media?.filter((m) => m.placement === 'top').map((m) => (
+          <section key={m.src} className="mt-12">
+            <Media m={m} />
+          </section>
+        ))}
 
         <section className="mt-14">
           <h2 className={label}>What it is</h2>
@@ -71,6 +90,12 @@ export function WorkPage({ id }: { id: string }) {
             ))}
           </ol>
         </section>
+
+        {p.media?.filter((m) => m.placement === 'end').map((m) => (
+          <section key={m.src} className="mt-12">
+            <Media m={m} />
+          </section>
+        ))}
 
         {p.reflection && (
           <section className="mt-12 border-l-4 border-butter-deep pl-5">
