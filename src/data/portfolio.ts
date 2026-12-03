@@ -19,6 +19,7 @@ export interface ExperienceItem {
   impact?: string[];       // short metric chips shown above the bullets
   bullets: string[];       // always visible
   moreBullets?: string[];  // revealed by "Show more"
+  keyBullets?: number[];   // indices into bullets shown on the homepage (rest live in the résumé)
   tech: string[];
 }
 
@@ -81,11 +82,10 @@ export const profile = {
 };
 
 export const nav: NavItem[] = [
-  { label: 'Story', href: '#story' },
+  { label: 'Work', href: '#work' },
   { label: 'Experience', href: '#experience' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Case studies', href: '#case-studies' },
   { label: 'Projects', href: '#projects' },
+  { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -98,6 +98,7 @@ export const experience: ExperienceItem[] = [
     period: 'May 2026 – Aug 2026',
     summary: 'Built a production LLM assistant and the payments backend it runs on, across two white-label insurance products.',
     impact: ['45% → 5% ungrounded answers', '10K+ users migrated, 0 password resets', 'Exactly-once disbursements'],
+    keyBullets: [2, 3],
     bullets: [
       'Built AiSnap, a production Gemini function-calling assistant that lets merchants and admins query live payment data in natural language, translating questions into typed PostgreSQL tools for search, aggregation, payment statistics, and check intelligence via a NestJS API.',
       'Reduced ungrounded financial answers from 45% to 5% by detecting responses that reported figures without a database call and forcing tool-use regeneration; added tenant-scoped queries, field allowlisting, PII sanitization, and burst/daily rate limiting.',
@@ -119,6 +120,7 @@ export const experience: ExperienceItem[] = [
     period: 'Jul 2022 – Dec 2024',
     summary: 'Owned ML systems end to end, from raw telemetry to models running on 1M+ appliances in people\'s homes.',
     impact: ['$250K+/yr cloud cost eliminated', '7× lower dryer ETR error', 'STAR Award', 'Hackathon 1st of 200+ teams'],
+    keyBullets: [0, 3],
     bullets: [
       'Migrated production ML inference from cloud to on-device execution across 1M+ connected appliances by deploying quantized TensorFlow Lite models to appliance controllers and Android displays, eliminating $250K+/year in cloud costs and cutting latency 3×.',
       'Replaced legacy rule-based dryer time-remaining logic with an on-device neural network under 1K parameters, deployed via TinyML to 1M+ dryers, cutting prediction error 7× (±35 to ±5 min) and resolving the top driver of negative reviews.',
@@ -143,6 +145,7 @@ export const experience: ExperienceItem[] = [
     period: 'Jun 2021 – Aug 2021',
     summary: 'Automated technical analysis for a trading desk.',
     impact: ['+39% technical-analysis accuracy', '15% fewer false positives'],
+    keyBullets: [0],
     bullets: [
       'Improved technical-analysis accuracy by 39% by building a candlestick pattern recognition system (Python, TA-Lib, Backtrader) identifying 30+ patterns such as Morning Star and Engulfing.',
       'Built pipelines that turned OHLC stock data into structured trading signals, reducing false positives by 15% through strategy backtesting and PyTest-driven validation; delivered daily signal dashboards to senior fund managers.',
@@ -631,3 +634,21 @@ export const personal = {
   cooking:
     'I cook a lot, and I like treating recipes the way I treat systems: experimenting, combining ingredients from different cuisines, and iterating until it works.',
 };
+
+// ── Homepage curation ────────────────────────────────────────
+// The four pieces shown big on the homepage. Two production systems, two
+// from-scratch systems projects. Everything else is in the compact list.
+export const selectedWorkIds = ['aisnap', 'dryer-etr', 'mini-tensorrt', 'distributed-object-store'];
+
+// Every piece of work (industry case studies + personal projects), each with its own page at #/work/<id>.
+export const allWork: Project[] = [...caseStudies, ...projects];
+export const workById = (id: string) => allWork.find((w) => w.id === id);
+export const selectedWork: Project[] = selectedWorkIds.map((id) => workById(id)!);
+export const moreWork: Project[] = allWork.filter((w) => !selectedWorkIds.includes(w.id));
+
+// Three proof points for the hero. Each one is on the résumé.
+export const heroProof = [
+  { value: '1M+', label: 'appliances running ML models I shipped' },
+  { value: '45% → 5%', label: 'ungrounded answers from a production LLM' },
+  { value: '180×', label: 'GEMM speedup in my from-scratch C++ runtime' },
+];

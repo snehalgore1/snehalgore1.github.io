@@ -2,35 +2,40 @@ import { useEffect, useState } from 'react';
 import { MotionConfig } from 'motion/react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
+import { SelectedWork } from './components/SelectedWork';
 import { Experience } from './components/Experience';
-import { Skills } from './components/Skills';
-import { Stats } from './components/Stats';
-import { Projects } from './components/Projects';
-import { CaseStudies } from './components/CaseStudies';
-import { Story } from './components/Story';
-import { Recognition } from './components/Recognition';
-import { Personal } from './components/Personal';
+import { MoreProjects } from './components/MoreProjects';
+import { About } from './components/About';
 import { Footer } from './components/Footer';
-import { AppLoader } from './components/ui/AppLoader';
+import { WorkPage } from './components/WorkPage';
 import { MiniTerminal } from './components/MiniTerminal';
-import { TakeABreak } from './components/TakeABreak';
-import { ContactDock } from './components/ContactLinks';
 
-const reduceMotion = () =>
-  typeof window !== 'undefined' &&
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Tiny hash router: "#/work/<id>" opens a project page; any other hash is a homepage section.
+const WORK_PREFIX = '#/work/';
+const routeFromHash = () =>
+  window.location.hash.startsWith(WORK_PREFIX) ? window.location.hash.slice(WORK_PREFIX.length) : null;
 
 export default function App() {
-  const [loading, setLoading] = useState(true);
-  const [leaving, setLeaving] = useState(false);
+  const [workId, setWorkId] = useState<string | null>(routeFromHash);
   const [terminalOpen, setTerminalOpen] = useState(false);
 
-  // Intro loader - brief, and instant under reduced-motion.
   useEffect(() => {
-    const hold = reduceMotion() ? 0 : 250;
-    const t1 = setTimeout(() => setLeaving(true), hold);
-    const t2 = setTimeout(() => setLoading(false), hold + (reduceMotion() ? 0 : 300));
-    return () => { clearTimeout(t1); clearTimeout(t2); };
+    const onHash = () => {
+      const id = routeFromHash();
+      setWorkId(id);
+      if (id) {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      } else {
+        // Coming back from a project page: wait for the homepage to render, then jump to the section.
+        const target = window.location.hash.slice(1);
+        requestAnimationFrame(() => {
+          const el = target ? document.getElementById(target) : null;
+          if (el) el.scrollIntoView({ behavior: 'instant' });
+        });
+      }
+    };
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
   // Lock background scroll while the terminal overlay is open.
@@ -59,27 +64,24 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      {loading && <AppLoader leaving={leaving} />}
-
       <a href="#main" className="sr-only skip-link">Skip to main content</a>
-      <Navbar />
+      <Navbar dusk={!!workId} />
       <main id="main">
-        <Hero />
-        <Story />
-        <Experience />
-        <Skills />
-        <Stats />
-        <CaseStudies />
-        <Projects />
-        <Recognition />
-        <Personal />
+        {workId ? (
+          <WorkPage key={workId} id={workId} />
+        ) : (
+          <>
+            <Hero />
+            <SelectedWork />
+            <Experience />
+            <MoreProjects />
+            <About />
+          </>
+        )}
         <Footer />
       </main>
 
       {terminalOpen && <MiniTerminal onClose={() => setTerminalOpen(false)} />}
-
-      <TakeABreak />
-      <ContactDock />
     </MotionConfig>
   );
 }
