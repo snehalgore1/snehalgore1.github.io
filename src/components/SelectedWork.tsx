@@ -1,4 +1,4 @@
-import { selectedWork, type Project } from '../data/portfolio';
+import { selectedWork, hiringPointers, type Project } from '../data/portfolio';
 
 export const workHref = (id: string) => `#/work/${id}`;
 
@@ -42,7 +42,22 @@ export function SelectedWork() {
         <p className="mt-3 max-w-2xl text-cocoa">
           Two systems I shipped to production, and two I built from scratch to understand what's underneath.
         </p>
-        <ul className="mt-10 grid gap-5 md:grid-cols-2">
+        <div className="mt-8 grid gap-3 sm:grid-cols-2">
+          {hiringPointers.map((h) => (
+            <p key={h.role} className="rounded-2xl border border-butter/60 bg-cream/50 px-5 py-4 text-[0.95rem] leading-relaxed text-cocoa">
+              <span className="font-semibold text-espresso">Hiring for {h.role}?</span> Start with{' '}
+              {h.links.map((l, i) => (
+                <span key={l.href}>
+                  <a href={l.href} className="font-semibold text-espresso underline decoration-butter-deep decoration-2 underline-offset-4 hover:text-gold">
+                    {l.label}
+                  </a>
+                  {i < h.links.length - 2 ? ', ' : i === h.links.length - 2 ? ' and ' : '.'}
+                </span>
+              ))}
+            </p>
+          ))}
+        </div>
+        <ul className="mt-8 grid gap-5 md:grid-cols-2">
           {selectedWork.map((p) => (
             <li key={p.id}>
               <WorkCard p={p} />

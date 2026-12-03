@@ -12,7 +12,7 @@ export function Footer() {
             Let's build something
           </h2>
           <p className="mx-auto mt-3 max-w-lg text-cocoa">
-            I'm looking for full-time software, AI/ML and forward-deployed engineering roles starting January 2027, anywhere in the US. The fastest way to reach me is email.
+            I'm graduating in December 2026 and looking for new-grad software, ML and forward-deployed engineering roles starting January 2027, anywhere in the US. The fastest way to reach me is email.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">

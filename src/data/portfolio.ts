@@ -58,6 +58,9 @@ export const profile = {
   nowNote: 'Currently: finishing my M.S. at USC, and learning pickleball.',
   location: 'Los Angeles, CA',
   openToWork: true,
+  // The early-career pitch, used under the hero positioning line.
+  newGradLine:
+    "Graduating from USC in December 2026 with 2.5 years of industry experience. Looking for new-grad software engineering and ML engineering roles starting January 2027.",
   // Short one-liner (used in meta / fallbacks).
   summary:
     "Software engineer with 2.5+ years shipping production ML, finishing an M.S. in Computer Science (AI) at USC in December 2026.",
@@ -70,7 +73,7 @@ export const profile = {
     { label: 'Based in', value: 'Los Angeles, CA · open to relocating anywhere in the US' },
     { label: 'Work status', value: 'Authorized to work in the US (STEM OPT eligible)' },
     { label: 'Graduating', value: 'M.S. CS (AI), USC · Dec 2026' },
-    { label: 'Looking for', value: 'Full-time SWE, AI/ML and FDE roles · Jan 2027' },
+    { label: 'Looking for', value: 'New-grad software, ML and forward-deployed engineering roles · Jan 2027' },
     { label: 'Off the clock', value: 'Soccer, table tennis, pickleball, cooking' },
   ],
   email: 'ssgore18@gmail.com',
@@ -237,6 +240,27 @@ export const caseStudies: Project[] = [
 ];
 
 export const projects: Project[] = [
+  {
+    id: 'doorstep',
+    title: 'DoorStep: Evacuation Help for People Who Can\'t Leave Alone',
+    tagline: 'An 8-agent assistant that gets residents who need help evacuating from alert to shelter. I built the backend that makes the safety decisions.',
+    featured: false,
+    category: 'Backend',
+    whatItIs:
+      'A Fetch.ai / ASI:One assistant, built with a teammate at LA Hacks 2026, that takes residents who cannot evacuate on their own from an official alert to a volunteer ride, shelter arrival, and recovery referral, in English and Spanish. My teammate built the agents and chat; I owned the backend and decision engine behind them.',
+    whyItMatters:
+      'In an emergency, missing data must never be read as "safe". The design rule was that the LLM never decides anything safety-critical: eligibility, geofencing, matching, and timeouts all live in deterministic, tested code, and the agents only read and write messages.',
+    whatIBuilt: [
+      'A FastAPI/MongoDB backend with 20 REST endpoints, behind an interface contract between backend and agents that I wrote and evolved from v1.0 to v2.2. Deployed on Render with two MongoDB Atlas databases.',
+      'Cal OES-format alert ingest with Shapely polygon geofencing, plus stale-feed detection: STALE or UNKNOWN states block matching instead of defaulting to safe.',
+      'Safety-gated volunteer matching with reservations (no double-booking), accept/decline, drive-time re-ranking, escalation, and a 15-minute reply deadline.',
+      'Deterministic road-closure states with a post-check that routes avoid evacuation zones and official closures, and consent-scoped recovery referrals.',
+      '227 unit tests across alerts, matching, consent, road closures, and state transitions. A simulation with synthetic data; it does not dispatch real volunteers.',
+    ],
+    outcomes: ['3rd Place, Fetch.ai Track, LA Hacks 2026', '227 tests, 20 endpoints', 'Built in 36 hours'],
+    tech: ['Python', 'FastAPI', 'MongoDB Atlas', 'Shapely', 'Fetch.ai uAgents', 'LangGraph', 'Render'],
+    github: 'https://github.com/snehalgore1/DoorStep',
+  },
   {
     id: 'distributed-object-store',
     title: 'Distributed Object Store',
@@ -573,6 +597,13 @@ export interface RecognitionItem {
 export const recognition: RecognitionItem[] = [
   {
     kind: 'Award',
+    title: '3rd Place, Fetch.ai Track, LA Hacks 2026',
+    detail: 'For DoorStep, a multi-agent evacuation assistant; I built its backend and decision engine.',
+    date: 'Oct 2026',
+    href: 'https://devpost.com/software/doorstep-evacuation-help-for-people-who-can-t-leave-alone',
+  },
+  {
+    kind: 'Award',
     title: 'Whirlpool STAR Award, "Lead with Impact"',
     detail: 'For the oven Dirty-Lens Detection System.',
     date: 'Aug 2023',
@@ -644,11 +675,35 @@ export const selectedWorkIds = ['aisnap', 'dryer-etr', 'mini-tensorrt', 'distrib
 export const allWork: Project[] = [...caseStudies, ...projects];
 export const workById = (id: string) => allWork.find((w) => w.id === id);
 export const selectedWork: Project[] = selectedWorkIds.map((id) => workById(id)!);
-export const moreWork: Project[] = allWork.filter((w) => !selectedWorkIds.includes(w.id));
+const pinnedFirst = ['doorstep']; // newest work leads the list
+export const moreWork: Project[] = [
+  ...pinnedFirst.map((id) => workById(id)!),
+  ...allWork.filter((w) => !selectedWorkIds.includes(w.id) && !pinnedFirst.includes(w.id)),
+];
 
 // Three proof points for the hero. Each one is on the résumé.
 export const heroProof = [
   { value: '1M+', label: 'appliances running ML models I shipped' },
   { value: '45% → 5%', label: 'ungrounded answers from a production LLM' },
   { value: '180×', label: 'GEMM speedup in my from-scratch C++ runtime' },
+];
+
+// Points each kind of hiring manager at the work that proves that lane.
+export const hiringPointers = [
+  {
+    role: 'software engineering',
+    links: [
+      { label: 'Distributed Object Store', href: '#/work/distributed-object-store' },
+      { label: 'SnapRefund payments backend', href: '#experience' },
+      { label: 'DoorStep', href: '#/work/doorstep' },
+    ],
+  },
+  {
+    role: 'ML or ML infrastructure',
+    links: [
+      { label: 'the dryer model', href: '#/work/dryer-etr' },
+      { label: 'the oven lens detector', href: '#/work/lens' },
+      { label: 'MiniTensorRT', href: '#/work/mini-tensorrt' },
+    ],
+  },
 ];

@@ -15,7 +15,7 @@ export function Hero() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sage opacity-70" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-sage" />
               </span>
-              Open to full-time roles · Jan 2027
+              New grad · Available Jan 2027
             </p>
           )}
 
@@ -27,6 +27,7 @@ export function Hero() {
           <p className="mt-6 max-w-2xl text-xl leading-relaxed text-espresso/90 sm:text-[1.35rem]">
             {profile.positioning}
           </p>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-cocoa">{profile.newGradLine}</p>
 
           <ul className="mt-9 grid max-w-2xl grid-cols-1 gap-5 sm:grid-cols-3 sm:gap-6">
             {heroProof.map((s) => (
