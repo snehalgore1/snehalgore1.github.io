@@ -345,22 +345,22 @@ export const projects: Project[] = [
   },
   {
     id: 'agentic-rag',
-    title: 'Agentic RAG & Information Retrieval Platform',
-    tagline: 'A search system that gives AI accurate, source-backed answers in under 2 seconds.',
-    featured: true,
+    title: 'Production RAG Platform, Built Hands-On',
+    tagline: 'Building a production-style RAG system service by service on an open-source course scaffold, and fixing what broke along the way.',
+    featured: false,
     category: 'AI / LLM',
     whatItIs:
-      'A production-shaped retrieval-augmented-generation platform that indexes thousands of documents and serves grounded, low-latency answers.',
+      'A research assistant over arXiv papers: Airflow ingests and parses PDFs into PostgreSQL, OpenSearch indexes them for keyword, vector and hybrid search, a FastAPI service answers questions, and a local LLM runs through Ollama. The architecture and weekly curriculum come from the open-source Jam With AI production RAG course (MIT), which the repo credits up front; I am building it on my own machine and documenting what is mine.',
     whyItMatters:
-      'RAG is only useful if answers are grounded and fast. This project focuses on retrieval quality and guardrails, not just wiring an LLM to a vector store.',
+      'Most of a real RAG system is plumbing, not prompts: PDF parsing, ingestion that fails quietly, index setup, and an LLM that is too slow to use. Running every service for real, instead of reading the tutorial, is where those problems show up.',
     whatIBuilt: [
-      'End-to-end platform indexing 10K+ documents across 7 containerized services, serving grounded responses at <2s p95 latency.',
-      'Hybrid retrieval combining BM25 and dense retrieval with Reciprocal Rank Fusion, improving Recall@10 by 35%.',
-      'A LangGraph agent with relevance grading, adaptive query rewriting and expansion, retrieval routing, and out-of-domain guardrails.',
-      'Airflow-orchestrated chunking, embedding, and OpenSearch ingestion, with Redis caching on the serving path.',
+      'Brought up the six-service stack (FastAPI, PostgreSQL, OpenSearch and Dashboards, Airflow, Ollama) on Apple Silicon and validated each phase end to end: ingestion, BM25, vector search with Jina embeddings, and hybrid search with Reciprocal Rank Fusion.',
+      'Fixed ingestion bugs I hit: sanitized NUL bytes and added rollback on store errors, installed the missing libGL dependencies so Docling could parse PDFs in Airflow, and made the DAG fail loudly when papers were fetched but none were stored.',
+      'Added retries for embedding-API rate limits, and moved Ollama from Docker to native macOS for Metal GPU acceleration: about 64 tokens/s instead of 2, roughly 32× faster, which turned minute-long answers into seconds.',
+      'Wrote the README, architecture diagram and design notes, with an honest status table. Next on the roadmap: Redis caching and tracing, a LangGraph agent, and re-pointing the system at autonomous-vehicle safety data.',
     ],
-    outcomes: ['<2s p95 latency', '+35% Recall@10', '10K+ documents, 7 services'],
-    tech: ['Python', 'LangGraph', 'FastAPI', 'OpenSearch', 'PostgreSQL', 'Redis', 'Airflow', 'Docker'],
+    outcomes: ['Ingestion + hybrid search running end to end', '~32× faster local LLM via Metal', 'Course scaffold credited; my work listed'],
+    tech: ['Python', 'FastAPI', 'OpenSearch', 'PostgreSQL', 'Airflow', 'Docling', 'Ollama', 'Docker'],
     github: 'https://github.com/snehalgore1/agentic-rag',
   },
   {
