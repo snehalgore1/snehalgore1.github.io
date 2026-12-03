@@ -36,6 +36,7 @@ export interface Project {
   outcomes: string[];      // concrete metrics from the resume
   tech: string[];
   github?: string;
+  reflection?: string;     // "Looking back": a tradeoff or what I'd do differently. Shown only when filled in.
 }
 
 export interface EducationItem {
@@ -81,6 +82,8 @@ export const profile = {
   linkedin: 'https://linkedin.com/in/snehal-gore',
   github: 'https://github.com/snehalgore1',
   // Base-aware so it works both in dev ("/") and on GitHub Pages ("/portfolio/").
+  // GoatCounter site code (the "xyz" in xyz.goatcounter.com). Empty = no analytics loaded.
+  goatcounterCode: '',
   resumeFile: `${import.meta.env.BASE_URL}Snehal_Gore_Resume.pdf`, // PDF lives in /public
 };
 

@@ -9,6 +9,10 @@ import { About } from './components/About';
 import { Footer } from './components/Footer';
 import { WorkPage } from './components/WorkPage';
 import { MiniTerminal } from './components/MiniTerminal';
+import { workById } from './data/portfolio';
+import { trackPage } from './lib/analytics';
+
+const HOME_TITLE = 'Snehal Gore · Software Engineer, AI & ML';
 
 // Tiny hash router: "#/work/<id>" opens a project page; any other hash is a homepage section.
 const WORK_PREFIX = '#/work/';
@@ -37,6 +41,13 @@ export default function App() {
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
+
+  // Each project page gets its own tab title, and each route is counted once.
+  useEffect(() => {
+    const work = workId ? workById(workId) : undefined;
+    document.title = work ? `${work.title} · Snehal Gore` : HOME_TITLE;
+    trackPage(work ? `/work/${work.id}` : '/', document.title);
+  }, [workId]);
 
   // Lock background scroll while the terminal overlay is open.
   useEffect(() => {

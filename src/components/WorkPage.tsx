@@ -1,6 +1,7 @@
 import { allWork, selectedWorkIds, workById } from '../data/portfolio';
 import { highlight } from '../lib/highlight';
 import { workHref } from './SelectedWork';
+import { workCharts } from './WorkCharts';
 
 const label = 'font-mono text-[11px] uppercase tracking-[0.18em] text-gold';
 
@@ -20,6 +21,7 @@ export function WorkPage({ id }: { id: string }) {
   // "Next" cycles through the selected work first, then everything else.
   const order = [...selectedWorkIds, ...allWork.map((w) => w.id).filter((w) => !selectedWorkIds.includes(w))];
   const next = workById(order[(order.indexOf(p.id) + 1) % order.length])!;
+  const Chart = workCharts[p.id];
 
   return (
     <article className="pb-24">
@@ -42,6 +44,12 @@ export function WorkPage({ id }: { id: string }) {
       </header>
 
       <div className="mx-auto max-w-3xl px-5 sm:px-8">
+        {Chart && (
+          <section className="mt-12">
+            <Chart />
+          </section>
+        )}
+
         <section className="mt-14">
           <h2 className={label}>What it is</h2>
           <p className="mt-3 text-lg leading-relaxed text-espresso/90">{p.whatItIs}</p>
@@ -63,6 +71,13 @@ export function WorkPage({ id }: { id: string }) {
             ))}
           </ol>
         </section>
+
+        {p.reflection && (
+          <section className="mt-12 border-l-4 border-butter-deep pl-5">
+            <h2 className={label}>Looking back</h2>
+            <p className="mt-3 text-lg leading-relaxed text-espresso/90">{p.reflection}</p>
+          </section>
+        )}
 
         <section className="mt-12">
           <h2 className={label}>Built with</h2>

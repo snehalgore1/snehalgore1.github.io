@@ -38,7 +38,7 @@
 \vspace{-8pt}
 
 \section{Summary}
-\small Software Engineer with 2.5+ years shipping production systems; M.S. in Computer Science (AI) from USC, December 2026; available full-time January 2027 and open to relocation. Backend services, distributed systems, AI/ML infrastructure, and LLM applications.
+\small Software Engineer with 2.5+ years shipping production systems; M.S. in Computer Science (AI) from USC, December 2026. Seeking new-grad software and ML engineering roles from January 2027; open to relocation. Backend services, distributed systems, AI/ML infrastructure, and LLM applications.
 
 \section{Experience}
 \listS
@@ -72,9 +72,10 @@
 \pt{Built a from-scratch inference runtime with a graph IR, fusion passes, and CPU and CUDA backends, running GPT-2 (124M) token-for-token identical to Hugging Face; a 64-token forward pass takes \textbf{21.7 ms} on a Tesla T4.}
 \pt{Raised GEMM throughput about \textbf{180$\times$} (1.7 to 310 GFLOP/s) with a packed ARM NEON microkernel, cutting GPT-2 block latency \textbf{56$\times$} and peak memory \textbf{12.5$\times$} through arena memory planning and operator fusion.}
 \bE
-\proj{\textbf{Agentic RAG and Hybrid Search Platform} $|$ \emph{Python, LangGraph, OpenSearch, Airflow}}{\href{https://github.com/snehalgore1/agentic-rag}{github.com/snehalgore1/agentic-rag}}
+\proj{\textbf{DoorStep: Multi-Agent Evacuation Assistant} $|$ \emph{Python, FastAPI, MongoDB, Fetch.ai}}{\href{https://github.com/snehalgore1/DoorStep}{github.com/snehalgore1/DoorStep}}
 \bS
-\pt{Improved Recall@10 by \textbf{35\%} over BM25-only on 10K+ documents by combining BM25 and dense retrieval with Reciprocal Rank Fusion, at \textbf{under 2 s p95} across 7 containerized services, with a LangGraph agent for relevance grading and query rewriting.}
+\pt{Built the FastAPI/MongoDB backend and decision engine behind an 8-agent Fetch.ai evacuation assistant, exposing \textbf{20 REST endpoints} through an interface contract I wrote and evolved from v1.0 to v2.2; \textbf{3rd Place, Fetch.ai Track, LA Hacks 2026}.}
+\pt{Kept safety decisions out of the LLM: Shapely polygon geofencing, stale-feed detection that blocks matching, and safety-gated volunteer matching with escalation and a 15-minute deadline, validated by \textbf{227 unit tests}.}
 \bE
 \listE
 
@@ -92,7 +93,7 @@
 \textbf{Backend \& Systems:} NestJS, Node.js, FastAPI, gRPC, PostgreSQL, Redis, OpenSearch, Raft, concurrency, distributed systems\\
 \textbf{AI/ML:} PyTorch, TensorFlow Lite, Hugging Face, ONNX, LangGraph, RAG, LoRA/QLoRA, function calling, quantization\\
 \textbf{Cloud \& DevOps:} AWS (SageMaker, S3, SQS, Lambda, Redshift), GCP Vertex AI, Docker, Kubernetes, Pulumi, MLflow, Airflow\\
-\textbf{Awards:} Whirlpool STAR Award (2023); 1st place of 200+ teams, Whirlpool Global Software Hackathon (2024)
+\textbf{Awards:} Whirlpool STAR Award (2023); 1st place of 200+ teams, Whirlpool Global Software Hackathon (2024); 3rd Place, Fetch.ai Track, LA Hacks (2026)
 \listE
 
 \end{document}
