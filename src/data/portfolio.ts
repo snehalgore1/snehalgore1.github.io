@@ -93,7 +93,7 @@ export const profile = {
   github: 'https://github.com/snehalgore1',
   // Base-aware so it works both in dev ("/") and on GitHub Pages ("/portfolio/").
   // GoatCounter site code (the "xyz" in xyz.goatcounter.com). Empty = no analytics loaded.
-  goatcounterCode: '',
+  goatcounterCode: 'snehalgore',
   resumeFile: `${import.meta.env.BASE_URL}Snehal_Gore_Resume.pdf`, // PDF lives in /public
 };
 
