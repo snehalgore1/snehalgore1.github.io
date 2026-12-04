@@ -3,6 +3,7 @@
 //  Edit content here - every section reads from this file.
 //  Facts sourced from Snehal's resume + GitHub. Do not invent metrics.
 // ─────────────────────────────────────────────────────────────
+import { postBody } from '../content/writing';
 
 export interface NavItem {
   label: string;
@@ -97,10 +98,34 @@ export const profile = {
   resumeFile: `${import.meta.env.BASE_URL}Snehal_Gore_Resume.pdf`, // PDF lives in /public
 };
 
+export interface Post {
+  id: string; // the body is src/content/writing/<id>.md, or <id>.draft.md while it's a draft
+  title: string;
+  summary: string;
+  date: string;
+  project?: string; // the work page this post goes deeper on
+}
+
+export const posts: Post[] = [
+  {
+    id: 'gemm-ladder',
+    title: "How I got matrix multiply from 1.7 to 310 GFLOP/s on an M1 (and why Apple's library still wins)",
+    summary:
+      'A step-by-step GEMM optimization ladder on an Apple M1 Pro: which steps paid off, which "smarter" kernels did nothing, and the gap no NEON code can close.',
+    date: 'Dec 2026',
+    project: 'mini-tensorrt',
+  },
+];
+
+// Only posts with a body here: published ones everywhere, drafts (<id>.draft.md) in local dev only.
+export const visiblePosts = posts.filter((p) => postBody(p.id));
+export const postById = (id: string) => visiblePosts.find((p) => p.id === id);
+
 export const nav: NavItem[] = [
   { label: 'Work', href: '#work' },
   { label: 'Experience', href: '#experience' },
   { label: 'Projects', href: '#projects' },
+  ...(visiblePosts.length ? [{ label: 'Writing', href: '#writing' }] : []),
   { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ];

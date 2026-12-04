@@ -8,29 +8,34 @@ import { MoreProjects } from './components/MoreProjects';
 import { About } from './components/About';
 import { Footer } from './components/Footer';
 import { WorkPage } from './components/WorkPage';
+import { WritingPage } from './components/WritingPage';
+import { Writing } from './components/Writing';
 import { MiniTerminal } from './components/MiniTerminal';
-import { workById } from './data/portfolio';
+import { postById, workById } from './data/portfolio';
 import { trackPage } from './lib/analytics';
 
 const HOME_TITLE = 'Snehal Gore · Software Engineer, AI & ML';
 
-// Tiny hash router: "#/work/<id>" opens a project page; any other hash is a homepage section.
-const WORK_PREFIX = '#/work/';
-const routeFromHash = () =>
-  window.location.hash.startsWith(WORK_PREFIX) ? window.location.hash.slice(WORK_PREFIX.length) : null;
+// Tiny hash router: "#/work/<id>" opens a project page, "#/writing/<id>" a post;
+// any other hash is a homepage section.
+type Route = { kind: 'work' | 'writing'; id: string } | null;
+const routeFromHash = (): Route => {
+  const m = /^#\/(work|writing)\/(.+)$/.exec(window.location.hash);
+  return m ? { kind: m[1] as 'work' | 'writing', id: m[2] } : null;
+};
 
 export default function App() {
-  const [workId, setWorkId] = useState<string | null>(routeFromHash);
+  const [route, setRoute] = useState<Route>(routeFromHash);
   const [terminalOpen, setTerminalOpen] = useState(false);
 
   useEffect(() => {
     const onHash = () => {
-      const id = routeFromHash();
-      setWorkId(id);
-      if (id) {
+      const next = routeFromHash();
+      setRoute(next);
+      if (next) {
         window.scrollTo({ top: 0, behavior: 'instant' });
       } else {
-        // Coming back from a project page: wait for the homepage to render, then jump to the section.
+        // Coming back from a project page or post: wait for the homepage to render, then jump to the section.
         const target = window.location.hash.slice(1);
         requestAnimationFrame(() => {
           const el = target ? document.getElementById(target) : null;
@@ -42,12 +47,15 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
-  // Each project page gets its own tab title, and each route is counted once.
+  // Each project page and post gets its own tab title, and each route is counted once.
+  const routeKey = route ? `/${route.kind}/${route.id}` : '/';
   useEffect(() => {
-    const work = workId ? workById(workId) : undefined;
-    document.title = work ? `${work.title} · Snehal Gore` : HOME_TITLE;
-    trackPage(work ? `/work/${work.id}` : '/', document.title);
-  }, [workId]);
+    const page = !route ? undefined : route.kind === 'work' ? workById(route.id) : postById(route.id);
+    document.title = page ? `${page.title} · Snehal Gore` : HOME_TITLE;
+    trackPage(page ? routeKey : '/', document.title);
+    // routeKey captures everything about the route that matters here.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [routeKey]);
 
   // Lock background scroll while the terminal overlay is open.
   useEffect(() => {
@@ -76,16 +84,19 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <a href="#main" className="sr-only skip-link">Skip to main content</a>
-      <Navbar dusk={!!workId} />
+      <Navbar dusk={!!route} />
       <main id="main">
-        {workId ? (
-          <WorkPage key={workId} id={workId} />
+        {route?.kind === 'work' ? (
+          <WorkPage key={route.id} id={route.id} />
+        ) : route?.kind === 'writing' ? (
+          <WritingPage key={route.id} id={route.id} />
         ) : (
           <>
             <Hero />
             <SelectedWork />
             <Experience />
             <MoreProjects />
+            <Writing />
             <About />
           </>
         )}

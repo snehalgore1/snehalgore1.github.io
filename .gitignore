@@ -30,3 +30,6 @@ docs/
 resume/*.aux
 resume/*.log
 resume/*.out
+
+# Unfinished posts stay local until renamed to <id>.md
+src/content/writing/*.draft.md
